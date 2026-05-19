@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plutora-mcp"
+version = "0.1.0"
+description = "MCP server exposing Plutora release management API to Claude and other MCP clients."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "Peter Gross" }]
+keywords = ["mcp", "plutora", "claude", "release-management"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+]
+dependencies = [
+    "mcp[cli]>=1.6.0",
+    "requests>=2.28.0",
+]
+
+[project.scripts]
+plutora-mcp = "server:main"
+plutora-cli = "cli:main"
+
+[project.urls]
+Homepage = "https://example.com/plutora-mcp"
+Issues = "https://example.com/plutora-mcp/issues"
+
+[tool.setuptools]
+py-modules = ["server", "cli", "plutora_client"]
+
+[tool.setuptools.packages.find]
+include = ["tools*"]
+exclude = ["tests*", "docs*"]

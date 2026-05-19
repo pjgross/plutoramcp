@@ -1,0 +1,22 @@
+# Credentials — never commit these
+credentials.cfg
+*.cfg
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Local docs and examples (not for distribution)
+docs/
+examples/
+
+# Claude Code local session state
+.claude/
